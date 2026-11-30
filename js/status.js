@@ -1,0 +1,3 @@
+import {STALE_MS} from './config.js';
+export function busStatus(bus,now=Date.now()){if(bus.status==='breakdown')return 'breakdown';if(bus.status==='emergency')return 'emergency';if(bus.status==='cancelled')return 'cancelled';if(bus.recordedAt&&now-bus.recordedAt>STALE_MS)return 'stale';if(bus.status==='delayed')return 'delayed';if(bus.lateByMinutes>5)return 'late';if(bus.status==='not_started')return 'not_started';if(bus.status==='completed'||bus.finished)return 'completed';return 'on_time'}
+export const statusIcon={on_time:'✓',late:'!',delayed:'!',stale:'◷',breakdown:'!',emergency:'!',cancelled:'×',not_started:'○',completed:'✓'};
